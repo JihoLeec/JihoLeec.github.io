@@ -6,12 +6,8 @@ export type CertificationItem = {
 
 export const certifications: CertificationItem[] = [
 	{
-		name: '정보처리기사 필기 합격',
-		date: '2026.03.11',
-	},
-	{
-		name: '빅데이터분석기사 필기 합격',
-		date: '2026.09.23',
+		name: '정보처리기사',
+		date: '2026.12.18',
 	},
 ];
 
@@ -19,14 +15,18 @@ export const certifications: CertificationItem[] = [
 export const certificationsPrep: CertificationItem[] = [
 	{
 		name: 'SQLD',
-		date: '2026.11.14 응시 예정',
+		date: '2026.11.14',
 	},
 	{
 		name: '한국사능력검정시험 1급',
-		date: '2026.10.17 응시 예정',
+		date: '내년 초 응시 예정',
 	},
 	{
 		name: 'TOEIC',
-		date: '2026.09.29 발표 예정',
+		date: '800⬆️',
+	},
+	{
+		name: '빅데이터분석기사 실기',
+		date: '2026.11.28',
 	},
 ];
