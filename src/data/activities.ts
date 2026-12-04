@@ -4,6 +4,10 @@ export type ActivityItem = {
 	role: string;
 	period: string;
 	note?: string;
+	/** company에 걸 링크 */
+	link?: string;
+	/** role 앞에 붙일 작은 아이콘 경로 (public 기준) */
+	icon?: string;
 };
 
 export const activities: ActivityItem[] = [
@@ -25,9 +29,11 @@ export const activities: ActivityItem[] = [
 		note: 'Team name: Six Sense',
 	},
 	{
-		company: '백준',
+		company: 'Baekjoon Online Judge',
 		role: 'Gold 2, Class 4',
-		period: 'since 2024.02 until now',
+		link: 'https://solved.ac/profile/jiholee',
+		icon: '/images/icons/solvedac-gold2.svg',
+		period: '2024.02 - ing',
 		note: '최장 스트릭 기록 800+',
 	},
 ];

@@ -32,8 +32,22 @@ const sorted = [...activities].sort((a, b) => {
 					<li class={`act-item reveal reveal-delay-${(i % 3) + 1}`}>
 						<span class="act-item__period">{item.period}</span>
 						<span class="act-item__detail">
-							<span class="act-item__company">{item.company}</span>
-							<span class="act-item__role">{item.role}</span>
+							{item.link ? (
+								<a
+									class="act-item__company act-item__company--link"
+									href={item.link}
+									target="_blank"
+									rel="noopener noreferrer"
+								>
+									{item.company}
+								</a>
+							) : (
+								<span class="act-item__company">{item.company}</span>
+							)}
+							<span class="act-item__role">
+								{item.icon && <img class="act-item__icon" src={item.icon} alt="" width="12" height="15" />}
+								{item.role}
+							</span>
 						</span>
 						{item.note && <span class="act-item__note">{item.note}</span>}
 					</li>
@@ -86,8 +100,28 @@ const sorted = [...activities].sort((a, b) => {
 		color: var(--ink);
 	}
 
+	.act-item__company--link {
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-underline-offset: 0.2em;
+		transition: text-decoration-color 0.2s ease;
+	}
+
+	.act-item__company--link:hover {
+		text-decoration-color: var(--accent);
+	}
+
 	.act-item__role {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
 		color: var(--ink-muted);
+	}
+
+	.act-item__icon {
+		width: 0.75em;
+		height: auto;
+		flex-shrink: 0;
 	}
 
 	.act-item__note {
