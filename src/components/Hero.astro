@@ -51,8 +51,9 @@ import { certifications, certificationsPrep } from '../data/certifications';
 								<li class="credentials__item">
 									<div class="credentials__row">
 										{item.name && <strong>{item.name}</strong>}
-										{item.date && <span class="credentials__period">{item.date}</span>}
-										{item.date && <span class="credentials__period">{item.grade}</span>}
+										{(item.date ?? item.grade) && (
+											<span class="credentials__period">{item.date ?? item.grade}</span>
+										)}
 									</div>
 								</li>
 							))
