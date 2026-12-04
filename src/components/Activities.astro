@@ -44,10 +44,23 @@ const sorted = [...activities].sort((a, b) => {
 							) : (
 								<span class="act-item__company">{item.company}</span>
 							)}
-							<span class="act-item__role">
-								{item.icon && <img class="act-item__icon" src={item.icon} alt="" width="12" height="15" />}
-								{item.role}
-							</span>
+							{typeof item.role === 'string' ? (
+								<span class="act-item__role">{item.role}</span>
+							) : (
+								item.role.map((part) => (
+									<span class="act-item__role">
+										{part.icon && (
+											<img
+												class="act-item__icon"
+												src={part.icon}
+												alt=""
+												style={part.iconScale ? `--icon-scale: ${part.iconScale}` : undefined}
+											/>
+										)}
+										{part.text}
+									</span>
+								))
+							)}
 						</span>
 						{item.note && <span class="act-item__note">{item.note}</span>}
 					</li>
@@ -119,8 +132,8 @@ const sorted = [...activities].sort((a, b) => {
 	}
 
 	.act-item__icon {
-		width: 0.75em;
-		height: auto;
+		width: auto;
+		height: calc(1em * var(--icon-scale, 1));
 		flex-shrink: 0;
 	}
 

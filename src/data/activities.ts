@@ -1,13 +1,19 @@
 /** 활동(Activities) — 항목을 추가·수정하세요 */
+export type RolePart = {
+	text: string;
+	/** text 앞에 붙일 작은 아이콘 경로 (public 기준) */
+	icon?: string;
+	/** 아이콘 높이 배율 (기본 1, 글자 크기 기준) */
+	iconScale?: number;
+};
+
 export type ActivityItem = {
 	company: string;
-	role: string;
+	role: string | RolePart[];
 	period: string;
 	note?: string;
 	/** company에 걸 링크 */
 	link?: string;
-	/** role 앞에 붙일 작은 아이콘 경로 (public 기준) */
-	icon?: string;
 };
 
 export const activities: ActivityItem[] = [
@@ -30,9 +36,11 @@ export const activities: ActivityItem[] = [
 	},
 	{
 		company: 'Baekjoon Online Judge',
-		role: 'Gold 2, Class 4',
+		role: [
+			{ text: 'Gold 2', icon: '/images/icons/solvedac-gold2.svg', iconScale: 1 },
+			{ text: 'Class 4', icon: '/images/icons/solvedac-class4.svg', iconScale: 1.2 },
+		],
 		link: 'https://solved.ac/profile/jiholee',
-		icon: '/images/icons/solvedac-gold2.svg',
 		period: '2024.02 - ing',
 		note: '최장 스트릭 기록 800+',
 	},
