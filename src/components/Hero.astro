@@ -52,6 +52,7 @@ import { certifications, certificationsPrep } from '../data/certifications';
 									<div class="credentials__row">
 										{item.name && <strong>{item.name}</strong>}
 										{item.date && <span class="credentials__period">{item.date}</span>}
+										{item.date && <span class="credentials__period">{item.grade}</span>}
 									</div>
 								</li>
 							))
@@ -60,7 +61,7 @@ import { certifications, certificationsPrep } from '../data/certifications';
 					{
 						certificationsPrep.length > 0 && (
 							<details class="credentials__prep">
-								<summary class="credentials__prep-toggle">취득 중</summary>
+								<summary class="credentials__prep-toggle">준비 중</summary>
 								<ul class="credentials__list credentials__list--prep">
 									{certificationsPrep.map((item) => (
 										<li class="credentials__item">

@@ -22,13 +22,13 @@ export const certificationsPrep: CertificationItem[] = [
 		name: 'SQLD',
 	},
 	{
-		name: '한국사능력검정시험 1급',
-	},
-	{
 		name: 'TOEIC',
 		// date: '800⬆️',
 	},
 	{
-		name: '빅데이터분석기사 실기',
+		name: '빅데이터분석기사',
+	},
+	{
+		name: '한국사능력검정시험',
 	},
 ];
