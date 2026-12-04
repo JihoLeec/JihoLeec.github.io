@@ -26,8 +26,8 @@ export const activities: ActivityItem[] = [
 	},
 	{
 		company: '백준',
-		role: 'Gold 3, Class 4',
-		period: '2024.02 - 2026.04',
-		note: '최장 스트릭 기록 793일',
+		role: 'Gold 2, Class 4',
+		period: 'since 2024.02 until now',
+		note: '최장 스트릭 기록 800+',
 	},
 ];
